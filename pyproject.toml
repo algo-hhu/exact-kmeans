@@ -24,8 +24,8 @@ Homepage = "https://clustering-toolkit.algo.hhu.de/K-Means_Clustering"
 Repository = "https://github.com/algo-hhu/exact-kmeans"
 
 [tool.poetry.dependencies]
-python = ">=3.12,<3.15"
-gurobipy = "^13.0.3"
+python = ">=3.12"
+gurobipy = "^14.0.0"
 numpy = "^2.4.0"
 scikit-learn = "^1.9.1"
 pandas = "^3.1.0"

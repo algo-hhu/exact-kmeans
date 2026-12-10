@@ -45,14 +45,14 @@ from exact_kmeans.util import (
 
 logger = logging.getLogger(__name__)
 
+DEFAULT_CONFIG_FILE = Path(__file__).parent.resolve() / "config" / "default.yaml"
+
 
 class ExactKMeans:
     def __init__(
         self,
         n_clusters: int,
-        config_file: Union[str, Path] = Path(__file__).parent.resolve()
-        / "config"
-        / "default.yaml",
+        config_file: Union[str, Path] = DEFAULT_CONFIG_FILE,
         cache_current_run_path: Optional[Path] = None,
         load_existing_run_path: Optional[Path] = None,
         kmeans_iterations: int = 100,
@@ -576,7 +576,7 @@ class ExactKMeans:
         )
         ILP_time = time() - start
         logger.info(
-            f"Model with cluster sizes {cluster_sizes} took " f"{ILP_time:.3f} seconds."
+            f"Model with cluster sizes {cluster_sizes} took {ILP_time:.3f} seconds."
         )
 
         if model.Status == GRB.Status.INF_OR_UNBD:
@@ -816,7 +816,7 @@ class ExactKMeans:
                 except KeyboardInterrupt:
                     logger.info("Received KeyboardInterrupt, stopping the pool.")
                     pool.terminate()
-                    raise KeyboardInterrupt
+                    raise
 
         logger.info(
             f"Lower bound computation for cluster sizes took {time() - start:.3f} seconds."
@@ -889,7 +889,7 @@ class ExactKMeans:
             while not output_queue.empty():
                 self.processed_cluster_sizes.append(output_queue.get())
 
-            raise KeyboardInterrupt
+            raise
 
         logger.info(
             f"Branch&Bound for cluster sizes took {time() - start:.3f} seconds with "
@@ -1006,9 +1006,9 @@ class ExactKMeans:
             )
 
             existing_run = {
-                "dp_bounds": self.dp_bounds.tolist()
-                if self.dp_bounds is not None
-                else [],
+                "dp_bounds": (
+                    self.dp_bounds.tolist() if self.dp_bounds is not None else []
+                ),
                 "cluster_size_objectives": self.cluster_size_objectives,
                 "optimal_kmeanspp_cluster_cost": self.kmeanspp_cluster_cost,
                 "processed_cluster_sizes": self.processed_cluster_sizes,

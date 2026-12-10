@@ -38,7 +38,7 @@ def get_clusters_from_labels(labels: np.ndarray, k: int) -> List[List[int]]:
 
 def print_variables(var_list: List[gp.Var], float_list: List[float]) -> Generator:
     current_var: Tuple[Optional[str], Optional[int]] = (None, None)
-    for var, val in zip(var_list, float_list):
+    for var, val in zip(var_list, float_list, strict=True):
         if val == 0:
             continue
         inst = var.VarName.split("[")
