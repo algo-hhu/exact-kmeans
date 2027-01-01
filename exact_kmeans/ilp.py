@@ -921,7 +921,7 @@ class ExactKMeans:
 
     def sort_labels(self, kmeanspp_labels: np.ndarray) -> Tuple[List[int], List[int]]:
         _, cluster_sizes = np.unique(kmeanspp_labels, return_counts=True)
-        sorted_sizes = sorted(cluster_sizes, reverse=True)
+        sorted_sizes = sorted(cluster_sizes.tolist(), reverse=True)
         logger.info(f"KMeans++ cluster sizes: {sorted_sizes}")
 
         sorted_map = {v: i for i, v in enumerate(np.argsort(-cluster_sizes))}
